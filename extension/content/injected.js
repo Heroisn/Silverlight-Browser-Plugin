@@ -86,9 +86,13 @@
           try { onLoad(container, null, container.__sl); } catch (_) {}
         }
       } catch (err) {
-        container.innerHTML =
-          `<div style="font:12px sans-serif;color:red;padding:8px">` +
-          `Silverlight render error: ${err.message}</div>`;
+        // Build error UI with DOM methods so that err.message (which may
+        // originate from untrusted XML) is never interpreted as HTML.
+        const errDiv = document.createElement('div');
+        errDiv.style.cssText = 'font:12px sans-serif;color:red;padding:8px';
+        errDiv.textContent = 'Silverlight render error: ' + err.message;
+        container.innerHTML = '';
+        container.appendChild(errDiv);
         console.error('[SilverlightPlugin] Render error:', err);
       }
     });
@@ -107,9 +111,11 @@
         container.appendChild(svg);
         container.__sl = buildHostObject(container, svg, nameRegistry, {});
       } catch (err) {
-        container.innerHTML =
-          `<div style="font:12px sans-serif;color:red;padding:8px">` +
-          `XBAP render error: ${err.message}</div>`;
+        const errDiv = document.createElement('div');
+        errDiv.style.cssText = 'font:12px sans-serif;color:red;padding:8px';
+        errDiv.textContent = 'XBAP render error: ' + err.message;
+        container.innerHTML = '';
+        container.appendChild(errDiv);
         console.error('[SilverlightPlugin] XBAP render error:', err);
       }
     });

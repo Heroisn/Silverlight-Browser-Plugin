@@ -2,53 +2,61 @@
   "manifest_version": 3,
   "name": "Silverlight Browser Plugin",
   "version": "1.0.0",
-  "description": "Silverlight 1.0 compatibility extension — renders XAML applications in modern browsers (Chrome, Edge, Opera).",
-  "author": "Silverlight Browser Plugin contributors",
+  "description": "Renders Silverlight 1.0, WPF XAML, XBAP and XPS/OXPS documents natively in the browser — no IE mode, no ActiveX, no privacy risks.",
+
   "permissions": [
     "activeTab",
-    "storage"
+    "storage",
+    "tabs"
   ],
   "host_permissions": [
     "<all_urls>"
   ],
+
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": [
-        "content/content.js"
-      ],
+      "js": ["content/content.js"],
       "run_at": "document_start",
       "all_frames": true
     }
   ],
+
   "web_accessible_resources": [
     {
       "resources": [
         "content/injected.js",
         "content/xaml-parser.js",
         "content/xaml-renderer.js",
-        "content/animation-engine.js"
+        "content/animation-engine.js",
+        "content/xps-reader.js",
+        "viewer/viewer.html",
+        "viewer/viewer.js",
+        "viewer/viewer.css"
       ],
       "matches": ["<all_urls>"]
     }
   ],
+
   "background": {
     "service_worker": "background/service-worker.js"
   },
+
   "action": {
     "default_popup": "popup/popup.html",
     "default_title": "Silverlight Browser Plugin",
     "default_icon": {
-      "16": "icons/icon16.png",
-      "32": "icons/icon32.png",
-      "48": "icons/icon48.png",
+      "16":  "icons/icon16.png",
+      "32":  "icons/icon32.png",
+      "48":  "icons/icon48.png",
       "128": "icons/icon128.png"
     }
   },
+
   "icons": {
-    "16": "icons/icon16.png",
-    "32": "icons/icon32.png",
-    "48": "icons/icon48.png",
+    "16":  "icons/icon16.png",
+    "32":  "icons/icon32.png",
+    "48":  "icons/icon48.png",
     "128": "icons/icon128.png"
   }
 }

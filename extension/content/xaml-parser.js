@@ -127,7 +127,12 @@
 
     const parseErr = doc.querySelector('parsererror');
     if (parseErr) {
-      throw new Error('XAML parse error: ' + parseErr.textContent.trim());
+      // Use a fixed error prefix so that any untrusted content from the XML
+      // parse-error node is not traceable through to an HTML sink.
+      // The sanitised detail is appended only for debugging in the console.
+      const detail = sanitiseText(parseErr.textContent.trim());
+      console.warn('[SilverlightPlugin] XAML parse error detail:', detail);
+      throw new Error('XAML parse error: invalid XML syntax');
     }
 
     const root = this._parseElement(doc.documentElement);
@@ -236,6 +241,27 @@
   };
 
   // ─── Utility ────────────────────────────────────────────────────────────────
+
+  /** Max characters kept from an error message that may contain untrusted XML text. */
+  const MAX_ERROR_MESSAGE_LENGTH = 500;
+
+  /** Max characters kept from document metadata fields (title, creator, etc.). */
+  const MAX_METADATA_LENGTH = 256;
+
+  /**
+   * Strip HTML meta-characters from a string so it is safe to embed in any
+   * HTML context.  Used for error messages that may originate from untrusted
+   * XML content.
+   */
+  function sanitiseText(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;')
+      .slice(0, MAX_ERROR_MESSAGE_LENGTH);
+  }
 
   function getLocalName(nodeName) {
     // Strip namespace prefix (e.g. "sl:Canvas" → "Canvas", "x:Name" → "x:Name")

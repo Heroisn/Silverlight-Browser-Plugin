@@ -1,0 +1,17 @@
+{
+  "name": "silverlight-browser-plugin",
+  "version": "1.0.0",
+  "description": "Silverlight 1.0 / XAML / XBAP / XPS browser extension for Chrome, Chromium, Edge, Firefox, Opera — Windows, macOS and Linux",
+  "scripts": {
+    "icons":   "node scripts/generate-icons.js",
+    "build":   "node scripts/generate-icons.js && node build.js",
+    "chrome":  "node scripts/generate-icons.js && node build.js chrome",
+    "firefox": "node scripts/generate-icons.js && node build.js firefox",
+    "edge":    "node scripts/generate-icons.js && node build.js edge"
+  },
+  "keywords": ["silverlight", "xaml", "xps", "xbap", "browser-extension", "webextension"],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
