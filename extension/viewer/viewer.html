@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Silverlight XAML Compatibility Viewer</title>
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <!-- ── Toolbar ──────────────────────────────────────────────────────────── -->
+  <header id="toolbar">
+    <div id="toolbar-left">
+      <span id="logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect width="24" height="24" rx="4" fill="#0078d4"/>
+          <text x="4" y="17" font-size="12" font-weight="bold" fill="#fff" font-family="sans-serif">SL</text>
+        </svg>
+      </span>
+      <span id="app-name">Silverlight XAML Viewer</span>
+    </div>
+
+    <div id="toolbar-center">
+      <input type="text" id="url-input" placeholder="Paste an HTTP(S) .xaml / .xbap / .xps / .oxps URL…"
+             spellcheck="false" autocomplete="off"/>
+      <button id="load-btn" title="Load URL">Load</button>
+    </div>
+
+    <div id="toolbar-right">
+      <!-- Page navigation (XPS multi-page) -->
+      <button id="prev-page" title="Previous page" disabled>◀</button>
+      <span id="page-indicator" aria-live="polite">—</span>
+      <button id="next-page" title="Next page" disabled>▶</button>
+
+      <!-- Zoom -->
+      <button id="zoom-out" title="Zoom out">−</button>
+      <span id="zoom-label">100%</span>
+      <button id="zoom-in"  title="Zoom in">+</button>
+      <button id="zoom-fit" title="Fit page">⤢</button>
+
+      <!-- Open local file -->
+      <label id="open-file-label" title="Open local file">
+        📂
+        <input type="file" id="file-input"
+               accept=".xaml,.xap,.xbap,.xps,.oxps,application/xaml+xml,application/x-ms-xbap,application/vnd.ms-xpsdocument,application/oxps"/>
+      </label>
+    </div>
+  </header>
+
+  <!-- ── Drop zone / status ───────────────────────────────────────────────── -->
+  <div id="drop-overlay" hidden aria-hidden="true">
+    <div id="drop-message">Drop a .xaml, .xbap, .xps or .oxps file here</div>
+  </div>
+
+  <!-- ── Main content area ────────────────────────────────────────────────── -->
+  <main id="content-area">
+    <div id="welcome">
+      <div id="welcome-icon" aria-hidden="true">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+          <rect width="80" height="80" rx="12" fill="#0078d4"/>
+          <text x="10" y="56" font-size="44" font-weight="bold" fill="#fff" font-family="sans-serif">SL</text>
+        </svg>
+      </div>
+      <h1>Silverlight XAML Compatibility Viewer</h1>
+      <p>Open a <strong>.xaml</strong>, <strong>.xbap</strong>, <strong>.xps</strong> or <strong>.oxps</strong>
+         file to preview it — or drop one anywhere on this page.</p>
+      <p class="compat-warning">Compiled Silverlight 2-5 <strong>.xap</strong>
+         applications and .NET code-behind are not supported.</p>
+      <p class="hint">Supported formats:</p>
+      <ul class="format-list">
+        <li><span class="ext">.xaml</span> Silverlight 1.0 / WPF compatibility subset</li>
+        <li><span class="ext">.xbap</span> Plain XAML / limited manifest subset</li>
+        <li><span class="ext">.xps</span>  Common fixed-page subset</li>
+        <li><span class="ext">.oxps</span> Common Open XPS subset</li>
+      </ul>
+    </div>
+
+    <div id="error-panel" hidden role="alert">
+      <span id="error-icon" aria-hidden="true">⚠</span>
+      <p id="error-message"></p>
+      <button id="error-dismiss">Dismiss</button>
+    </div>
+
+    <div id="loading-panel" hidden aria-live="polite">
+      <div id="loading-spinner" aria-hidden="true"></div>
+      <p id="loading-message">Loading…</p>
+    </div>
+
+    <!-- Rendered XAML content is injected here -->
+    <div id="render-host" hidden></div>
+  </main>
+
+  <!-- Scripts — loaded in dependency order; all purely local to the extension -->
+  <script src="../content/xml-decoder.js"></script>
+  <script src="../content/xaml-parser.js"></script>
+  <script src="../content/xaml-renderer.js"></script>
+  <script src="../content/animation-engine.js"></script>
+  <script src="../content/xps-reader.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>
